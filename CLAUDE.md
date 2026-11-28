@@ -59,7 +59,7 @@ Adapters (parsers), tool discovery, manifest resolution, and the TUI are separat
 
 Cargo workspace with crates in `crates/`. Current crates:
 - `helptext-parser` — parses CLI help output from various framework-specific formats into `usage-lib` Spec types. Library + binary (stdin-pipeable).
-- `tui` — Bract TUI application using Ratatui + tui-tree-widget. View-stack architecture (like mobile navigation controllers).
+- `tui` — Bract TUI application using Ratatui. View-stack architecture (like mobile navigation controllers).
 
 ## Coding conventions
 
@@ -86,7 +86,7 @@ Cargo workspace with crates in `crates/`. Current crates:
 
 - View-stack navigation: `App` manages a `Vec<Box<dyn View>>`, pushing/popping views like a mobile navigation controller
 - Each view owns its state, rendering, and key handling — the app only handles app-level actions (Quit) and delegates the rest
-- Tree navigation uses `tui-tree-widget` (0.24) — generic over any identifier type, unlimited depth
+- Tree navigation is Miller columns (`ui/miller.rs`), built on Ratatui's `List` — the selected item reveals its children in the column to its right, unlimited depth
 - Data model (`data/`) must stay free of Ratatui types — UI conversion happens in the view layer
 - `crossterm` is re-exported by Ratatui — no direct dependency needed
 - `View::handle_key()` returns `Option<ViewAction>` — `Some(Consumed)` prevents app-level key handling (critical for text inputs where `q` types a character, not quits), `None` falls through to app
@@ -110,8 +110,6 @@ Cargo workspace with crates in `crates/`. Current crates:
 
 ## Known gotchas
 
-- `tui-tree-widget`: `TreeState::select_first()` only works after first render. Use `select(vec![id])` to pre-select before rendering.
-- `tui-tree-widget`: Both `Tree::new()` and `TreeItem::new()` return `Result` (duplicate identifier check). Handle errors, don't `unwrap()` on dynamic data.
 - Styled text on highlighted rows: ensure foreground colors contrast with `highlight_style` background, or text becomes invisible.
 - Cobra parser: blank lines in Flags/GlobalFlags sections transition to `Section::Done` — without this, trailer text (e.g. `Use "tool [command] --help"`) gets misparsed as flags
 - Cobra parser: positional args are extracted from the usage line (`<required>`, `[optional]`), not from flag definitions — reserved tokens (`flags`, `command`) are filtered out

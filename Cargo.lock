@@ -171,7 +171,6 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "tui-tree-widget",
 ]
 
 [[package]]
@@ -2065,17 +2064,6 @@ checksum = "be4d6b5f19ff7664e8c98d03e2139cb510db9b0a60b55f8e8709b689d939b6bc"
 dependencies = [
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "tui-tree-widget"
-version = "0.24.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "246c1142baa1e7a42b94f0fb2b60d838fc884c16281e330bf8624da65ed8f89a"
-dependencies = [
- "ratatui-core",
- "ratatui-widgets",
- "unicode-width 0.2.2",
 ]
 
 [[package]]
